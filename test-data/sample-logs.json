@@ -1,0 +1,206 @@
+[
+  {
+    "application": "auth-service",
+    "level": "INFO",
+    "message": "User login successful - user@example.com",
+    "timestamp": "2025-10-20T10:00:00Z",
+    "traceId": "trace-auth-001",
+    "host": "auth-server-01",
+    "environment": "production",
+    "version": "1.0.0"
+  },
+  {
+    "application": "auth-service",
+    "level": "ERROR",
+    "message": "Authentication failed - Invalid credentials",
+    "timestamp": "2025-10-20T10:05:30Z",
+    "traceId": "trace-auth-002",
+    "host": "auth-server-01",
+    "environment": "production",
+    "version": "1.0.0"
+  },
+  {
+    "application": "payment-service",
+    "level": "INFO",
+    "message": "Payment processed successfully - Transaction ID: PAY-12345",
+    "timestamp": "2025-10-20T10:10:00Z",
+    "traceId": "trace-payment-001",
+    "spanId": "span-payment-001",
+    "host": "payment-server-03",
+    "environment": "production",
+    "version": "2.1.0"
+  },
+  {
+    "application": "payment-service",
+    "level": "ERROR",
+    "message": "Payment processing failed - Database connection timeout",
+    "timestamp": "2025-10-20T10:15:45Z",
+    "traceId": "trace-payment-002",
+    "spanId": "span-db-001",
+    "host": "payment-server-03",
+    "environment": "production",
+    "version": "2.1.0"
+  },
+  {
+    "application": "payment-service",
+    "level": "WARN",
+    "message": "Payment gateway response time high - 3500ms",
+    "timestamp": "2025-10-20T10:20:00Z",
+    "traceId": "trace-payment-003",
+    "host": "payment-server-02",
+    "environment": "production",
+    "version": "2.1.0"
+  },
+  {
+    "application": "order-service",
+    "level": "INFO",
+    "message": "Order created successfully - Order ID: ORD-67890",
+    "timestamp": "2025-10-20T10:25:00Z",
+    "traceId": "trace-order-001",
+    "host": "order-server-01",
+    "environment": "production",
+    "version": "1.5.0"
+  },
+  {
+    "application": "order-service",
+    "level": "WARN",
+    "message": "Order processing delayed - Inventory service slow response",
+    "timestamp": "2025-10-20T10:30:00Z",
+    "traceId": "trace-order-002",
+    "host": "order-server-02",
+    "environment": "production",
+    "version": "1.5.0"
+  },
+  {
+    "application": "order-service",
+    "level": "ERROR",
+    "message": "Order creation failed - Validation error: Invalid product ID",
+    "timestamp": "2025-10-20T10:35:00Z",
+    "traceId": "trace-order-003",
+    "host": "order-server-01",
+    "environment": "production",
+    "version": "1.5.0"
+  },
+  {
+    "application": "notification-service",
+    "level": "INFO",
+    "message": "Email notification sent successfully",
+    "timestamp": "2025-10-20T10:40:00Z",
+    "traceId": "trace-notif-001",
+    "host": "notification-server-01",
+    "environment": "production",
+    "version": "1.2.0"
+  },
+  {
+    "application": "notification-service",
+    "level": "ERROR",
+    "message": "SMS notification failed - External API unavailable",
+    "timestamp": "2025-10-20T10:45:00Z",
+    "traceId": "trace-notif-002",
+    "host": "notification-server-02",
+    "environment": "production",
+    "version": "1.2.0"
+  },
+  {
+    "application": "inventory-service",
+    "level": "INFO",
+    "message": "Inventory updated - Product: PROD-123, Quantity: 50",
+    "timestamp": "2025-10-20T10:50:00Z",
+    "traceId": "trace-inventory-001",
+    "host": "inventory-server-01",
+    "environment": "production",
+    "version": "1.3.0"
+  },
+  {
+    "application": "inventory-service",
+    "level": "WARN",
+    "message": "Low stock alert - Product: PROD-456, Remaining: 5",
+    "timestamp": "2025-10-20T10:55:00Z",
+    "traceId": "trace-inventory-002",
+    "host": "inventory-server-01",
+    "environment": "production",
+    "version": "1.3.0"
+  },
+  {
+    "application": "inventory-service",
+    "level": "ERROR",
+    "message": "Inventory sync failed - Database deadlock detected",
+    "timestamp": "2025-10-20T11:00:00Z",
+    "traceId": "trace-inventory-003",
+    "host": "inventory-server-02",
+    "environment": "production",
+    "version": "1.3.0"
+  },
+  {
+    "application": "auth-service",
+    "level": "WARN",
+    "message": "Multiple failed login attempts detected - IP: 192.168.1.100",
+    "timestamp": "2025-10-20T11:05:00Z",
+    "traceId": "trace-auth-003",
+    "host": "auth-server-02",
+    "environment": "production",
+    "version": "1.0.0"
+  },
+  {
+    "application": "payment-service",
+    "level": "INFO",
+    "message": "Refund processed successfully - Transaction ID: REF-98765",
+    "timestamp": "2025-10-20T11:10:00Z",
+    "traceId": "trace-payment-004",
+    "host": "payment-server-01",
+    "environment": "production",
+    "version": "2.1.0"
+  },
+  {
+    "application": "auth-service",
+    "level": "DEBUG",
+    "message": "Token validation in progress",
+    "timestamp": "2025-10-20T11:15:00Z",
+    "traceId": "trace-auth-004",
+    "host": "auth-server-01",
+    "environment": "staging",
+    "version": "1.0.0"
+  },
+  {
+    "application": "order-service",
+    "level": "INFO",
+    "message": "Order shipped - Tracking number: TRK-ABC123",
+    "timestamp": "2025-10-20T11:20:00Z",
+    "traceId": "trace-order-004",
+    "host": "order-server-01",
+    "environment": "production",
+    "version": "1.5.0"
+  },
+  {
+    "application": "notification-service",
+    "level": "WARN",
+    "message": "Notification queue size high - 1500 pending messages",
+    "timestamp": "2025-10-20T11:25:00Z",
+    "traceId": "trace-notif-003",
+    "host": "notification-server-01",
+    "environment": "production",
+    "version": "1.2.0"
+  },
+  {
+    "application": "inventory-service",
+    "level": "INFO",
+    "message": "Bulk inventory import completed - 5000 products updated",
+    "timestamp": "2025-10-20T11:30:00Z",
+    "traceId": "trace-inventory-004",
+    "host": "inventory-server-01",
+    "environment": "production",
+    "version": "1.3.0"
+  },
+  {
+    "application": "payment-service",
+    "level": "FATAL",
+    "message": "Payment gateway connection lost - All transactions suspended",
+    "timestamp": "2025-10-20T11:35:00Z",
+    "traceId": "trace-payment-005",
+    "host": "payment-server-03",
+    "environment": "production",
+    "version": "2.1.0"
+  }
+]
+
+

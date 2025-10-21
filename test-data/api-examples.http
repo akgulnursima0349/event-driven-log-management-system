@@ -1,0 +1,241 @@
+### Event-Driven Log Management System - API Examples
+### Bu dosyayı IntelliJ IDEA veya VS Code REST Client eklentisi ile kullanabilirsiniz
+
+### ========================================
+### COLLECTOR SERVICE - Log Toplama
+### ========================================
+
+### 1. Health Check - Collector Service
+GET http://localhost:8081/actuator/health
+Accept: application/json
+
+### 2. Single Log Entry - INFO Level
+POST http://localhost:8081/api/logs
+Content-Type: application/json
+X-API-KEY: my-secret-api-key-12345
+
+{
+  "application": "auth-service",
+  "level": "INFO",
+  "message": "User login successful",
+  "timestamp": "2025-10-20T10:15:30Z",
+  "traceId": "trace-auth-001",
+  "host": "app-server-01",
+  "environment": "production",
+  "version": "1.0.0"
+}
+
+### 3. Single Log Entry - ERROR Level
+POST http://localhost:8081/api/logs
+Content-Type: application/json
+X-API-KEY: my-secret-api-key-12345
+
+{
+  "application": "payment-service",
+  "level": "ERROR",
+  "message": "Payment processing failed - Database connection timeout",
+  "timestamp": "2025-10-20T10:20:45Z",
+  "traceId": "trace-payment-002",
+  "spanId": "span-db-001",
+  "host": "payment-server-03",
+  "environment": "production",
+  "version": "2.1.0"
+}
+
+### 4. Single Log Entry - WARN Level
+POST http://localhost:8081/api/logs
+Content-Type: application/json
+X-API-KEY: my-secret-api-key-12345
+
+{
+  "application": "order-service",
+  "level": "WARN",
+  "message": "High response time detected - 2500ms",
+  "timestamp": "2025-10-20T10:25:00Z",
+  "traceId": "trace-order-003",
+  "host": "order-server-02",
+  "environment": "production"
+}
+
+### 5. Invalid API Key (Should Fail)
+POST http://localhost:8081/api/logs
+Content-Type: application/json
+X-API-KEY: wrong-api-key
+
+{
+  "application": "test-service",
+  "level": "INFO",
+  "message": "This should fail",
+  "timestamp": "2025-10-20T10:30:00Z"
+}
+
+### 6. Missing API Key (Should Fail)
+POST http://localhost:8081/api/logs
+Content-Type: application/json
+
+{
+  "application": "test-service",
+  "level": "INFO",
+  "message": "This should fail",
+  "timestamp": "2025-10-20T10:30:00Z"
+}
+
+### ========================================
+### PROCESSOR SERVICE - Monitoring
+### ========================================
+
+### 7. Health Check - Processor Service
+GET http://localhost:8082/actuator/health
+Accept: application/json
+
+### 8. Metrics - Processor Service
+GET http://localhost:8082/actuator/metrics
+Accept: application/json
+
+### 9. Prometheus Metrics - Processor Service
+GET http://localhost:8082/actuator/prometheus
+Accept: text/plain
+
+### ========================================
+### SEARCH SERVICE - Authentication
+### ========================================
+
+### 10. Register New User
+POST http://localhost:8083/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "test123"
+}
+
+### 11. Login - Admin User
+# @name login
+POST http://localhost:8083/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### 12. Login - Regular User
+POST http://localhost:8083/auth/login
+Content-Type: application/json
+
+{
+  "username": "user",
+  "password": "user123"
+}
+
+### 13. Login - Invalid Credentials (Should Fail)
+POST http://localhost:8083/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "wrongpassword"
+}
+
+### ========================================
+### SEARCH SERVICE - Log Search
+### ========================================
+
+### Değişken: Token'ı login response'undan otomatik al
+@token = {{login.response.body.data.token}}
+
+### 14. Search All Logs (Paginated)
+GET http://localhost:8083/api/search?page=0&size=20
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 15. Search by Application
+GET http://localhost:8083/api/search?application=auth-service&page=0&size=10
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 16. Search by Level
+GET http://localhost:8083/api/search?level=ERROR&page=0&size=10
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 17. Search by Application and Level
+GET http://localhost:8083/api/search?application=payment-service&level=ERROR
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 18. Search by Environment
+GET http://localhost:8083/api/search?environment=production&page=0&size=10
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 19. Search by Trace ID
+GET http://localhost:8083/api/search?traceId=trace-payment-002
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 20. Search by Message Content
+GET http://localhost:8083/api/search?message=timeout
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 21. Advanced Search - POST with JSON body
+POST http://localhost:8083/api/search
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "application": "payment-service",
+  "level": "ERROR",
+  "startTime": "2025-10-20T00:00:00Z",
+  "endTime": "2025-10-20T23:59:59Z",
+  "environment": "production",
+  "page": 0,
+  "size": 20
+}
+
+### 22. Search without Authorization (Should Fail)
+GET http://localhost:8083/api/search?level=ERROR
+Accept: application/json
+
+### 23. Health Check - Search Service
+GET http://localhost:8083/actuator/health
+Accept: application/json
+
+### ========================================
+### ELASTICSEARCH - Direct Queries
+### ========================================
+
+### 24. Elasticsearch Cluster Health
+GET http://localhost:9200/_cluster/health
+Accept: application/json
+
+### 25. List All Indices
+GET http://localhost:9200/_cat/indices?v
+Accept: text/plain
+
+### 26. Get Logs Index Mapping
+GET http://localhost:9200/logs/_mapping
+Accept: application/json
+
+### 27. Search All Logs in Elasticsearch
+GET http://localhost:9200/logs/_search
+Accept: application/json
+
+### 28. Count Documents in Logs Index
+GET http://localhost:9200/logs/_count
+Accept: application/json
+
+### ========================================
+### PROMETHEUS & MONITORING
+### ========================================
+
+### 29. Prometheus Targets
+GET http://localhost:9090/api/v1/targets
+Accept: application/json
+
+### 30. Query Prometheus - JVM Memory
+GET http://localhost:9090/api/v1/query?query=jvm_memory_used_bytes
+Accept: application/json
+
+

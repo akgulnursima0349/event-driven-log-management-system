@@ -1,0 +1,263 @@
+{
+  "info": {
+    "name": "Event-Driven Log Management System",
+    "description": "Complete API collection for Event-Driven Log Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "collector_url",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "processor_url",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "search_url",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "api_key",
+      "value": "my-secret-api-key-12345"
+    },
+    {
+      "key": "jwt_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Collector Service",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{collector_url}}/actuator/health",
+              "host": ["{{collector_url}}"],
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "Send Log - INFO",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"application\": \"auth-service\",\n  \"level\": \"INFO\",\n  \"message\": \"User login successful\",\n  \"timestamp\": \"2025-10-20T12:00:00Z\",\n  \"traceId\": \"trace-001\",\n  \"environment\": \"production\"\n}"
+            },
+            "url": {
+              "raw": "{{collector_url}}/api/logs",
+              "host": ["{{collector_url}}"],
+              "path": ["api", "logs"]
+            }
+          }
+        },
+        {
+          "name": "Send Log - ERROR",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"application\": \"payment-service\",\n  \"level\": \"ERROR\",\n  \"message\": \"Payment processing failed\",\n  \"timestamp\": \"2025-10-20T12:05:00Z\",\n  \"traceId\": \"trace-002\",\n  \"environment\": \"production\"\n}"
+            },
+            "url": {
+              "raw": "{{collector_url}}/api/logs",
+              "host": ["{{collector_url}}"],
+              "path": ["api", "logs"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search Service - Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"test123\"\n}"
+            },
+            "url": {
+              "raw": "{{search_url}}/auth/register",
+              "host": ["{{search_url}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.data && jsonData.data.token) {",
+                  "    pm.collectionVariables.set(\"jwt_token\", jsonData.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{search_url}}/auth/login",
+              "host": ["{{search_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search Service - Search",
+      "item": [
+        {
+          "name": "Search All Logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{search_url}}/api/search?page=0&size=20",
+              "host": ["{{search_url}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search by Application",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{search_url}}/api/search?application=payment-service",
+              "host": ["{{search_url}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "application",
+                  "value": "payment-service"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search by Level",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{search_url}}/api/search?level=ERROR",
+              "host": ["{{search_url}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "level",
+                  "value": "ERROR"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Advanced Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"application\": \"payment-service\",\n  \"level\": \"ERROR\",\n  \"environment\": \"production\",\n  \"page\": 0,\n  \"size\": 20\n}"
+            },
+            "url": {
+              "raw": "{{search_url}}/api/search",
+              "host": ["{{search_url}}"],
+              "path": ["api", "search"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
+

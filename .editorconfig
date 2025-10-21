@@ -1,0 +1,37 @@
+# EditorConfig is awesome: https://EditorConfig.org
+
+# top-most EditorConfig file
+root = true
+
+# Unix-style newlines with a newline ending every file
+[*]
+end_of_line = lf
+insert_final_newline = true
+charset = utf-8
+
+# 4 space indentation for Java files
+[*.java]
+indent_style = space
+indent_size = 4
+
+# 2 space indentation for YAML, XML, JSON
+[*.{yml,yaml,xml,json}]
+indent_style = space
+indent_size = 2
+
+# Shell scripts
+[*.sh]
+end_of_line = lf
+indent_style = space
+indent_size = 2
+
+# Markdown
+[*.md]
+trim_trailing_whitespace = false
+
+# Docker files
+[{Dockerfile,docker-compose.yml}]
+indent_style = space
+indent_size = 2
+
+
